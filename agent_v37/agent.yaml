@@ -1,0 +1,19 @@
+agent_class: LlmAgent
+name: swe_hub
+description: Adaptive SWE engineering hub that solves issues cleanly and verifies patches before submitting.
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include prompts/root.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+  - agent_tool:
+      config_path: sub_agents/locator.yaml
+      skip_summarization: false
+  - agent_tool:
+      config_path: sub_agents/reviewer.yaml
+      skip_summarization: false
+generate_content_config: !include configs/sampling.yaml

@@ -1,0 +1,6 @@
+agent_class: SequentialAgent
+name: swe_v39_pipeline
+description: Two-stage SWE pipeline. Stage 1 applies the minimal source fix; Stage 2 verifies, repairs if needed, and submits.
+sub_agents:
+  - config_path: sub_agents/solver.yaml
+  - config_path: sub_agents/verifier.yaml

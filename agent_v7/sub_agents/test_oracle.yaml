@@ -1,0 +1,10 @@
+name: test_oracle
+description: Isolated test execution and bug reproduction specialist that verifies tests without corrupting workspace.
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include ../prompts/oracle.md
+tools:
+  - run_command
+  - read_file
+  - write_file
+  - get_status
+generate_content_config: !include ../configs/sampling.yaml

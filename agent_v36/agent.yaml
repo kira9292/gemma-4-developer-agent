@@ -1,0 +1,6 @@
+agent_class: SequentialAgent
+name: swe_pipeline
+description: Two-stage SWE solver followed by a fresh-context verifier and repair agent.
+sub_agents:
+  - config_path: sub_agents/solver.yaml
+  - config_path: sub_agents/verifier_repair.yaml

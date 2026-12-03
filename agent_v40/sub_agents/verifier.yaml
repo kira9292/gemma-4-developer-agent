@@ -1,0 +1,16 @@
+agent_class: LlmAgent
+name: verifier
+description: Stage 2 — audits the diff with fresh context, runs one focused test, repairs if needed, and submits.
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include ../prompts/verifier.md
+include_contents: none
+disallow_transfer_to_parent: true
+disallow_transfer_to_peers: true
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include ../configs/sampling.yaml
